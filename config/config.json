@@ -1,0 +1,106 @@
+{
+  "datasetCommonParams": {
+    "dataset_root_dir": "/root/autodl-fs",
+    "mosi": {
+      "aligned": {
+        "featurePath": "MOSI/Processed/MOSI-unaligned.pkl",
+        "feature_dims": [768, 5, 20],
+        "train_samples": 1284,
+        "num_classes": 3,
+        "language": "en",
+        "KeyEval": "Loss"
+      },
+
+      "unaligned": {
+        "featurePath": "MOSI/Processed/MOSI-unaligned.pkl",
+        "feature_dims": [768, 5, 20],
+        "train_samples": 1284,
+        "num_classes": 3,
+        "language": "en",
+        "KeyEval": "Loss"
+      }
+    },
+    "mosei": {
+      "aligned": {
+        "featurePath": "MOSEI/Processed/MOSEI-aligned.pkl",
+        "feature_dims": [768, 74, 35],
+        "train_samples": 16326,
+        "num_classes": 3,
+        "language": "en",
+        "KeyEval": "Loss"
+      },
+      "unaligned": {
+        "featurePath": "MOSEI/Processed/MOSEI-unaligned.pkl",
+        "feature_dims": [768, 74, 35],
+        "train_samples": 16326,
+        "num_classes": 3,
+        "language": "en",
+        "KeyEval": "Loss"
+      }
+    }
+  },
+  "STUDENT": {
+    "commonParams": {
+      "need_data_aligned": false,
+      "need_model_aligned": true,
+      "early_stop": 60,
+      "use_bert": true,
+      "use_finetune": true,
+      "attn_mask": true,
+      "update_epochs": 100
+    },
+    "datasetParams": {
+      "mosi": {
+        "attn_dropout_a": 0.5,
+        "attn_dropout_v": 0.5,
+        "relu_dropout": 0.5,
+        "embed_dropout": 0.5,
+        "res_dropout": 0.5,
+        "dst_feature_dim_nheads": [50, 10],
+
+        "learning_rate": 0.0001,
+        "nlevels": 1,
+        "conv1d_kernel_size_l": 5,
+        "conv1d_kernel_size_a": 5,
+        "conv1d_kernel_size_v": 5,
+        "text_dropout": 0.5,
+        "attn_dropout": 0.3,
+        "output_dropout": 0.5,
+        "grad_clip": 0.6,
+        "patience": 5,
+        "weight_decay": 1e-4,
+        "transformers": "bert",
+        "pretrained": "bert-base-uncased"
+      },
+      "mosei": {
+        "attn_dropout_a": 0.3,
+        "attn_dropout_v": 0.1,
+        "relu_dropout": 0.1,
+        "embed_dropout": 0.2,
+        "res_dropout": 0.1,
+        "dst_feature_dim_nheads": [50, 10],
+
+        "learning_rate": 0.0001,
+        "nlevels": 1,
+        "conv1d_kernel_size_l": 3,
+        "conv1d_kernel_size_a": 3,
+        "conv1d_kernel_size_v": 3,
+        "text_dropout": 0.1,
+        "attn_dropout": 0.5,
+        "output_dropout": 0.5,
+        "grad_clip": 0.6,
+        "patience": 5,
+        "weight_decay": 0.001,
+        "transformers": "bert",
+        "pretrained": "bert-base-uncased"
+      }
+    }
+  },
+  "base": {
+         "missing_rate_eval_test": 0.5,
+          "train_mode": "regression",
+          "seed": 1111,
+          "batch_size": 64,
+          "num_workers":8
+  }
+  }
